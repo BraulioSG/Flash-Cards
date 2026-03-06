@@ -1,0 +1,17 @@
+@hostname = http://localhost:3000
+
+
+## Create a new user
+POST {{hostname}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "username": "admin",
+  "password": "admin123"
+}
+
+
+## Sign in a user
+GET {{hostname}}/api/auth/signin?email=admin@admin.com&password=admin123
+Accept: application/json

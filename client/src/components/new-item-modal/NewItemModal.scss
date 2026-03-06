@@ -1,0 +1,125 @@
+div.new-item-modal {
+  width: 100dvw;
+  height: 100dvh;
+  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+
+  h4 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+  }
+
+  div.new-item-card {
+    position: relative;
+    width: 1000px;
+    height: 600px;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+
+    div.front-side,
+    div.back-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      border-radius: 20px;
+
+      button.flip-btn {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        padding: 20px 40px;
+      }
+    }
+
+    div.front-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+
+      input {
+        width: 80%;
+        height: 80%;
+        border: none;
+        outline: none;
+        background-color: transparent;
+        color: #1b1b1b;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+      }
+    }
+
+    div.back-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transform: rotateY(180deg);
+
+      div.back-side-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+
+        width: 80%;
+        height: 80%;
+        position: relative;
+
+
+        .form-group {
+
+          label {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1b1b1b;
+            text-align: left;
+          }
+
+          textarea {
+            resize: vertical;
+            height: 5lh
+          }
+        }
+      }
+    }
+
+    &.flipped {
+      transform: rotateY(180deg);
+    }
+  }
+
+  div.new-item-modal-action-btns {
+    margin-top: 20px;
+    width: 1000px;
+    display: flex;
+    justify-content: space-between;
+
+    button {
+      padding: 15px 100px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  }
+}
